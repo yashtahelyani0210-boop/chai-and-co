@@ -1,40 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chai &amp; Co. | Chai. Conversations. Connections.</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- Sticky Navbar -->
   <div class="topbar">
     <div>
       <div class="logo">Chai &amp; Co.</div>
       <div class="tagline">CHAI. CONVERSATIONS. CONNECTIONS.</div>
     </div>
-    <button class="burger" onclick="toggleDrawer()" aria-label="Open Menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
+    <button class="burger" onclick="toggleDrawer()">&#9776;</button>
   </div>
 
+  <!-- Mobile Navigation Drawer -->
   <div class="drawer" id="drawer">
     <div>
-      <div class="drawer-top">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
         <div class="logo">Chai &amp; Co.</div>
-        <button class="burger" onclick="toggleDrawer()" aria-label="Close Menu">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <button class="burger" onclick="toggleDrawer()">&times;</button>
       </div>
       <div class="drawer-links">
         <a href="#story" onclick="toggleDrawer()">Our Story</a>
@@ -46,8 +36,9 @@
     <p style="font-size:13px;color:#5C4537;">Station Road, Sindhi Colony, Durg</p>
   </div>
 
+  <!-- Hero Section -->
   <div class="hero">
-    <div class="kicker-w"><span class="kicker-line"></span> YOUR LITTLE CORNER OF DURG</div>
+    <div class="kicker-w">&mdash; YOUR LITTLE CORNER OF DURG</div>
     <h1>Every Cup<br>Has a Story.</h1>
     <p>Good Chai. Great Conversations. Beautiful Moments.</p>
     <div class="btn-row">
@@ -57,17 +48,13 @@
     <div class="google-row">&#9733; 4.2 on Google &nbsp;&middot;&nbsp; 11 reviews</div>
   </div>
 
+  <!-- Info Strip -->
   <div class="strip">
-    <span>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Your neighbourhood caf&eacute; in Durg
-    </span>
-    <span>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Slow down. Sip a little.
-    </span>
+    <span>&#128205; Your neighbourhood caf&eacute; in Durg</span>
+    <span>&#128337; Slow down. Sip a little.</span>
   </div>
 
+  <!-- Welcome & Story -->
   <div class="sec" id="story">
     <span class="kicker">WELCOME TO CHAI &amp; CO.</span>
     <h2>Not just a caf&eacute;.<br>A feeling of belonging.</h2>
@@ -79,6 +66,7 @@
     </div>
   </div>
 
+  <!-- Complete Extracted Menu Section -->
   <div class="beige" id="fullmenu">
     <div class="sec">
       <div class="menu-header">
@@ -87,146 +75,58 @@
         <p class="txt">Comfort in a cup. A little something to go with it.</p>
         <div class="filter-bar">
           <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
-          <button class="filter-btn" onclick="filterMenu('tea', this)">Tea &amp; Chai</button>
-          <button class="filter-btn" onclick="filterMenu('coffee', this)">Coffee</button>
-          <button class="filter-btn" onclick="filterMenu('bites', this)">Quick Bites</button>
+          <button class="filter-btn" onclick="filterMenu('hot', this)">Hot Beverages</button>
+          <button class="filter-btn" onclick="filterMenu('shakes', this)">Shakes &amp; Frappes</button>
+          <button class="filter-btn" onclick="filterMenu('beverages', this)">Beverages</button>
+          <button class="filter-btn" onclick="filterMenu('fries', this)">Fries &amp; Nachos</button>
+          <button class="filter-btn" onclick="filterMenu('sandwiches', this)">Sandwiches &amp; Toasties</button>
+          <button class="filter-btn" onclick="filterMenu('burgers', this)">Burgers &amp; Wraps</button>
+          <button class="filter-btn" onclick="filterMenu('maggie', this)">Maggie &amp; Pastas</button>
+          <button class="filter-btn" onclick="filterMenu('chinese', this)">Chinese</button>
         </div>
       </div>
 
-      <div class="menu-list-item" data-cat="tea">
-        <div>
-          <h3>Lemon Tea</h3>
-          <p>A bright, refreshing cup of lemon tea.</p>
-        </div>
-        <span class="menu-list-price">&#8377;20</span>
-      </div>
+      <!-- Hot Beverages -->
+      <div class="menu-list-item" data-cat="hot"><div><h3>Special Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;10</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Super Special Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;15</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Lemon Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;10</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Rose Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Paan Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Souf Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Green Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Chocolate Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;25</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Coffee</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
+      <div class="menu-list-item" data-cat="hot"><div><h3>Chocolate Coffee</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;25</span></div>
 
-      <div class="menu-list-item" data-cat="tea">
-        <div>
-          <h3>Special Adrak-Elaichi Chai</h3>
-          <p>Freshly brewed with milk, chaipatti, ginger &amp; cardamom.</p>
-        </div>
-        <span class="menu-list-price">&#8377;20</span>
-      </div>
+      <!-- Shakes & Frappes -->
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Classic Cold Coffee</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Cold Coffee With Ice-Cream</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Cold Chocolate</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Mocha Frappe</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Oreo Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Kit-Kat Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Brownie Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;119</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Choco-Chips Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;119</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>5-Star Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;129</span></div>
+      <div class="menu-list-item" data-cat="shakes"><div><h3>Nutella Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;149</span></div>
 
-      <div class="menu-list-item" data-cat="coffee">
-        <div>
-          <h3>Hot Coffee</h3>
-          <p>A comforting coffee break served hot.</p>
-        </div>
-        <span class="menu-list-price">&#8377;30</span>
-      </div>
+      <!-- Beverages -->
+      <div class="menu-list-item" data-cat="beverages"><div><h3>Hot Chocolate</h3><p>Beverages</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="beverages"><div><h3>Mojito</h3><p>Flavours: Lemon, Raspberry, Peach, Watermelon, Greenapple, Mango, Blue-Curacao</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="beverages"><div><h3>Redbull Mojito</h3><p>Beverages</p></div><span class="menu-list-price">&#8377;179</span></div>
+      <div class="menu-list-item" data-cat="beverages"><div><h3>Iced Tea</h3><p>Flavours: Lemon, Raspberry, Peach, Watermelon, Greenapple, Mango, Blue-Curacao</p></div><span class="menu-list-price">&#8377;89</span></div>
 
-      <div class="menu-list-item" data-cat="bites">
-        <div>
-          <h3>Kulhad Cheese Pizza</h3>
-          <p>Baked in a clay kulhad with melted cheese &amp; herbs.</p>
-        </div>
-        <span class="menu-list-price">&#8377;99</span>
-      </div>
+      <!-- Fries & Nachos -->
+      <div class="menu-list-item" data-cat="fries"><div><h3>French Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;59</span></div>
+      <div class="menu-list-item" data-cat="fries"><div><h3>Peri-Peri Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;69</span></div>
+      <div class="menu-list-item" data-cat="fries"><div><h3>Loaded Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="fries"><div><h3>Potato Twister</h3><p>Fries</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="fries"><div><h3>Cheese Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="fries"><div><h3>Salsa Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="fries"><div><h3>Double Cheese Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="fries"><div><h3>Loaded Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;109</span></div>
 
-      <div class="menu-list-item" data-cat="bites">
-        <div>
-          <h3>Veggie Delight Pizza</h3>
-          <p>Crispy base loaded with fresh peppers, corn &amp; olives.</p>
-        </div>
-        <span class="menu-list-price">&#8377;149</span>
-      </div>
-
-      <div class="card">
-        <img src="chai.jpg" alt="Chai &amp; conversations">
-        <h3>Chai &amp; conversations</h3>
-        <p>A familiar cup. A moment to make your own.</p>
-      </div>
-      <div class="card">
-        <img src="pizza.jpg" alt="Something to share">
-        <h3>Something to share</h3>
-        <p>A glimpse from our caf&eacute;. Ask us about today&rsquo;s bites.</p>
-      </div>
-      <div class="card">
-        <img src="kulhad.jpg" alt="Little moments of joy">
-        <h3>Little moments of joy</h3>
-        <p>Good company deserves a little something on the side.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="sec" id="pillars">
-    <span class="kicker">THE SIMPLE THINGS, DONE WARMLY</span>
-    <h2>Make yourself at home.</h2>
-    <div class="pillar">
-      <div class="pillar-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-      </div>
-      <h3>A comforting cup</h3>
-      <p>From a refreshing lemon tea to a hot coffee, there&rsquo;s a little pause waiting for you.</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      </div>
-      <h3>Room for connection</h3>
-      <p>Catch up, check in, or simply enjoy being together. Every conversation has a place here.</p>
-    </div>
-  </div>
-
-  <div class="banner">
-    <div class="kicker-w" style="justify-content:center;"><span class="kicker-line"></span> MEET YOU AT CHAI &amp; CO.</div>
-    <h2>A familiar place.<br>A fresh conversation.</h2>
-    <a href="#gallery" class="btn-clear">Take a look around &#8599;</a>
-  </div>
-
-  <div class="sec reviews">
-    <span class="kicker">A LITTLE LOVE FROM OUR NEIGHBOURHOOD</span>
-    <h2>Good company.<br>Happy cups.</h2>
-    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-    <p class="txt">4.2 &#9733; &middot; 11 Google Reviews &middot; &#8377;1&ndash;200 per person</p>
-  </div>
-
-  <div class="sec" id="gallery" style="padding-top:12px;">
-    <span class="kicker">LITTLE GLIMPSES, LOVELY MOMENTS</span>
-    <h2>Life at Chai &amp; Co.</h2>
-    <a href="https://instagram.com" target="_blank" class="ulink">Follow along &#8599;</a>
-    <div class="grid2">
-      <img src="chai.jpg" alt="Chai cups">
-      <img src="pizza.jpg" alt="Cafe pizza">
-      <img src="interior.jpg" alt="Cafe counter">
-      <img src="kulhad.jpg" alt="Kulhad pizza">
-    </div>
-  </div>
-
-  <div class="cta">
-    <span class="kicker">MAKE TIME FOR A LITTLE TOGETHERNESS</span>
-    <h2>A Table for Your<br>Stories.</h2>
-    <p class="txt" style="max-width:340px;margin:0 auto;">Plan your visit. We&rsquo;ll take care of the warm welcome.</p>
-    <button class="btn-dark" onclick="openModal('reserveModal')">Reserve a Table &#8599;</button>
-  </div>
-
-  <footer>
-    <div class="fwrap">
-      <h3>Chai &amp; Co.</h3>
-      <p>Good chai. Great conversations.<br>A little pause in the heart of Durg.</p>
-      <div class="fcols">
-        <div>
-          <h3>Come on over</h3>
-          <p>Station Road, Beside Sachdev Furniture, Sindhi Colony, Durg, Chhattisgarh 491001, India.</p>
-          <p>Open Daily: 9:00 AM &ndash; 12:30 AM</p>
-          <a href="tel:+917974417500">+91 79744 17500</a>
-        </div>
-        <div>
-          <h3>Stay a little longer</h3>
-          <a href="#fullmenu">Our Menu</a>
-          <a href="javascript:void(0)" onclick="openModal('reserveModal')">Reserve a Table</a>
-          <a href="https://instagram.com" target="_blank">Instagram &#8599;</a>
-        </div>
-      </div>
-      <div class="fcopy">
-        <p>&copy; 2026 Chai &amp; Co. All rights reserved.</p>
-        <p>Made for moments worth sharing.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp, Call & Instagram Dock -->
-  <div class="dock">
-    
+      <!-- Grilled Sandwich & Toasties -->
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bread Butter</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;39</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bread Jam</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;39</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bombay Masala Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;49</span></div>
