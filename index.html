@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chai &amp; Co. | Chai. Conversations. Connections.</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -14,14 +16,16 @@
       <div class="logo">Chai &amp; Co.</div>
       <div class="tagline">CHAI. CONVERSATIONS. CONNECTIONS.</div>
     </div>
-    <button class="burger" onclick="toggleDrawer()">&#9776;</button>
+    <button class="burger" onclick="toggleDrawer()" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
   </div>
 
   <div class="drawer" id="drawer">
     <div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div class="drawer-top">
         <div class="logo">Chai &amp; Co.</div>
-        <button class="burger" onclick="toggleDrawer()">&times;</button>
+        <button class="burger" onclick="toggleDrawer()" style="font-size:28px;">&times;</button>
       </div>
       <div class="drawer-links">
         <a href="#story" onclick="toggleDrawer()">Our Story</a>
@@ -30,13 +34,13 @@
         <a href="javascript:void(0)" onclick="toggleDrawer();openModal('reserveModal')">Reserve a Table &#8599;</a>
       </div>
     </div>
-    <p style="font-size:13px;color:#5C4537;">Station Road, Sindhi Colony, Durg</p>
+    <p style="font-size:13px;color:#5E4B3E;">Station Road, Sindhi Colony, Durg</p>
   </div>
 
   <div class="hero">
-    <div class="kicker-w">&mdash; YOUR LITTLE CORNER OF DURG</div>
+    <div class="eyebrow-hero"><span class="eyebrow-line"></span> YOUR LITTLE CORNER OF DURG</div>
     <h1>Every Cup<br>Has a Story.</h1>
-    <p>Good Chai. Great Conversations. Beautiful Moments.</p>
+    <p>Good Chai. Great Conversations.<br>Beautiful Moments.</p>
     <div class="btn-row">
       <a href="#fullmenu" class="btn-light">Explore Our Menu &#8599;</a>
       <button class="btn-clear" onclick="openModal('reserveModal')">Reserve a Table &#8599;</button>
@@ -45,8 +49,14 @@
   </div>
 
   <div class="strip">
-    <span>&#128205; Your neighbourhood caf&eacute; in Durg</span>
-    <span>&#128337; Slow down. Sip a little.</span>
+    <span class="strip-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Your neighbourhood caf&eacute; in Durg
+    </span>
+    <span class="strip-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+      Slow down. Sip a little.
+    </span>
   </div>
 
   <div class="sec" id="story">
@@ -84,8 +94,8 @@
 
       <div class="menu-list-item" data-cat="tea">
         <div>
-          <h3>Special Adrak-Elaichi Chai</h3>
-          <p>Freshly brewed with milk, chaipatti, ginger &amp; cardamom.</p>
+          <h3>Special Chai</h3>
+          <p>Brewed fresh with milk, chaipatti, sugar, adrak &amp; elaichi.</p>
         </div>
         <span class="menu-list-price">&#8377;20</span>
       </div>
@@ -136,12 +146,16 @@
     <span class="kicker">THE SIMPLE THINGS, DONE WARMLY</span>
     <h2>Make yourself at home.</h2>
     <div class="pillar">
-      <div class="pillar-icon">&#9749;</div>
+      <div class="pillar-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+      </div>
       <h3>A comforting cup</h3>
       <p>From a refreshing lemon tea to a hot coffee, there&rsquo;s a little pause waiting for you.</p>
     </div>
     <div class="pillar">
-      <div class="pillar-icon">&#128101;</div>
+      <div class="pillar-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
       <h3>Room for connection</h3>
       <p>Catch up, check in, or simply enjoy being together. Every conversation has a place here.</p>
     </div>
@@ -153,22 +167,22 @@
     <a href="#gallery" class="btn-clear">Take a look around &#8599;</a>
   </div>
 
-  <div class="sec" style="text-align:center;">
+  <div class="sec reviews">
     <span class="kicker">A LITTLE LOVE FROM OUR NEIGHBOURHOOD</span>
     <h2>Good company.<br>Happy cups.</h2>
-    <div style="color:#B56A45;font-size:22px;letter-spacing:4px;margin:10px 0;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-    <p class="txt">4.2 &#9733; &middot; 11 Google Reviews &middot; &#8377;1&ndash;200 per person</p>
+    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+    <p style="font-size:14px;color:#5E4B3E;">4.2 &starf; &middot; 11 Google Reviews &middot; &#8377;1&ndash;200 per person</p>
   </div>
 
-  <div class="sec" id="gallery">
+  <div class="sec" id="gallery" style="padding-top:12px;">
     <span class="kicker">LITTLE GLIMPSES, LOVELY MOMENTS</span>
     <h2>Life at Chai &amp; Co.</h2>
     <a href="https://instagram.com" target="_blank" class="ulink">Follow along &#8599;</a>
     <div class="grid2">
       <img src="chai.jpg" alt="Chai cups">
-      <img src="pizza.jpg" alt="Cafe pizza">
-      <img src="interior.jpg" alt="Cafe counter">
-      <img src="kulhad.jpg" alt="Kulhad pizza">
+      <img src="pizza.jpg" alt="Fresh Pizza">
+      <img src="interior.jpg" alt="Cafe Counter">
+      <img src="kulhad.jpg" alt="Kulhad Pizza">
     </div>
   </div>
 
@@ -181,14 +195,14 @@
 
   <footer>
     <div class="fwrap">
-      <h3>Chai &amp; Co.</h3>
-      <p>Good chai. Great conversations.<br>A little pause in the heart of Durg.</p>
+      <div class="logo" style="color:#FFFFFF;">Chai &amp; Co.</div>
+      <p style="margin-top:12px;">Good chai. Great conversations.<br>A little pause in the heart of Durg.</p>
       <div class="fcols">
         <div>
           <h3>Come on over</h3>
           <p>Station Road, Beside Sachdev Furniture, Sindhi Colony, Durg, Chhattisgarh 491001, India.</p>
           <p>Open Daily: 9:00 AM &ndash; 12:30 AM</p>
-          <a href="tel:+917974417500">+91 79744 17500</a>
+          <a href="tel:+917974417500" style="color:#FFFFFF;font-weight:500;margin-top:10px;">+91 79744 17500</a>
         </div>
         <div>
           <h3>Stay a little longer</h3>
@@ -205,43 +219,5 @@
   </footer>
 
   <div class="dock">
-    <a href="https://wa.me" target="_blank" class="wa" title="WhatsApp">&#128172;</a>
-    <a href="tel:+917974417500" class="ph" title="Call">&#128222;</a>
-    <a href="https://instagram.com" target="_blank" class="ig" title="Instagram">&#128247;</a>
-  </div>
-
-  <div class="modal" id="reserveModal">
-    <div class="mbox">
-      <button class="xbtn" onclick="closeModal('reserveModal')">&times;</button>
-      <span class="kicker">BOOK YOUR SPOT</span>
-      <h2 style="font-size:34px;margin-bottom:16px;">Reserve a Table</h2>
-      <form onsubmit="sendBooking(event)">
-        <div class="fld">
-          <label>Your Name</label>
-          <input type="text" id="bName" placeholder="Enter your name" required>
-        </div>
-        <div class="fld">
-          <label>Guests</label>
-          <select id="bGuests">
-            <option value="2 Guests">2 Guests</option>
-            <option value="3-4 Guests">3-4 Guests</option>
-            <option value="5-6 Guests">5-6 Guests</option>
-            <option value="Group (7+)">Group (7+)</option>
-          </select>
-        </div>
-        <div class="fld">
-          <label>Date</label>
-          <input type="date" id="bDate" required>
-        </div>
-        <div class="fld">
-          <label>Time (9 AM - 12:30 AM)</label>
-          <input type="time" id="bTime" required>
-        </div>
-        <button type="submit" class="btn-dark" style="width:100%;text-align:center;">Confirm via WhatsApp &#8599;</button>
-      </form>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+    <a href="https://wa.me." target="_blank" class="wa" title="WhatsApp">
+      
