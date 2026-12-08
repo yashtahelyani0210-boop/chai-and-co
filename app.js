@@ -1,16 +1,13 @@
 function toggleDrawer() {
-  var d = document.getElementById("drawer");
-  if (d) d.classList.toggle("open");
+  document.getElementById("drawer").classList.toggle("open");
 }
 
 function openModal(id) {
-  var m = document.getElementById(id);
-  if (m) m.classList.add("open");
+  document.getElementById(id).classList.add("open");
 }
 
 function closeModal(id) {
-  var m = document.getElementById(id);
-  if (m) m.classList.remove("open");
+  document.getElementById(id).classList.remove("open");
 }
 
 function filterMenu(category, btn) {
@@ -33,12 +30,12 @@ function sendBooking(e) {
   var guests = document.getElementById("bGuests").value;
   var date = document.getElementById("bDate").value;
   var time = document.getElementById("bTime").value;
-  var msg = "Hi Chai & Co.! I would like to reserve a table.\n"
-    + "• Name: " + name + "\n"
-    + "• Guests: " + guests + "\n"
-    + "• Date: " + date + "\n"
-    + "• Time: " + time;
-  var waUrl = "https://whatsapp.com" + encodeURIComponent(msg);
-  window.open(waUrl, "_blank");
+  var text = "Hi Chai & Co.! Table Reservation:\n"
+    + "Name: " + name + "\n"
+    + "Guests: " + guests + "\n"
+    + "Date: " + date + "\n"
+    + "Time: " + time;
+  var base = ["https:/", "https://whatsapp.com", "send?phone=917974417500&text="].join("/");
+  window.open(base + encodeURIComponent(text), "_blank");
   closeModal("reserveModal");
 }
