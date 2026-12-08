@@ -1,234 +1,854 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chai &amp; Co. | Chai. Conversations. Connections.</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#f5efe6">
+  <meta name="description" content="Chai & Co. - Chai, conversations and connections. Visit us in Durg.">
+  <title>Chai & Co. | Chai. Conversations. Connections.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f5efe6;
+      --beige: #ebe2d5;
+      --espresso: #3d2b1f;
+      --soft: #5c4537;
+      --terra: #b56a45;
+      --white: #fffdf9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    body.drawer-open,
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .topbar {
+      height: 78px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245,239,230,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(61,43,31,.1);
+    }
+
+    .nav {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .brand small {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--terra);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 23px;
+      border: 1px solid var(--espresso);
+      background: var(--espresso);
+      color: white;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      background: var(--terra);
+      border-color: var(--terra);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--espresso);
+    }
+
+    .btn-outline:hover {
+      color: white;
+    }
+
+    .burger {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 28px;
+      color: var(--espresso);
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--cream);
+      padding: 28px 8%;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform .3s ease, visibility .3s;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-close {
+      background: none;
+      border: 0;
+      font-size: 34px;
+      color: var(--espresso);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .drawer-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      border-bottom: 1px solid var(--beige);
+      padding-bottom: 12px;
+    }
+
+    .drawer-note {
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--soft);
+    }
+
+    .hero {
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(28,18,12,.78), rgba(28,18,12,.28)),
+        url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85') center/cover;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      padding: 100px 0;
+    }
+
+    .kicker {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--terra);
+      font-weight: 700;
+    }
+
+    .hero .kicker {
+      color: #e7b895;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    h1 {
+      font-size: clamp(52px, 8vw, 88px);
+      margin: 22px 0;
+    }
+
+    .hero p {
+      max-width: 480px;
+      font-size: 14px;
+      color: #f1e9e1;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero .btn-outline {
+      color: white;
+      border-color: white;
+    }
+
+    section {
+      padding: 95px 0;
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin: 0 auto 45px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: clamp(38px, 5vw, 58px);
+      margin: 13px 0;
+    }
+
+    .section-head p {
+      font-size: 13px;
+      color: var(--soft);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .story-image {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+    }
+
+    .story-copy h2 {
+      font-size: 52px;
+      margin: 15px 0;
+    }
+
+    .story-copy p {
+      color: var(--soft);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .menu-section {
+      background: var(--beige);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      padding: 10px 17px;
+      background: transparent;
+      border: 1px solid rgba(61,43,31,.35);
+      color: var(--espresso);
+      font-size: 11px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--espresso);
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 35px;
+    }
+
+    .menu-list-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(61,43,31,.18);
+    }
+
+    .menu-list-item h3 {
+      font-size: 25px;
+    }
+
+    .menu-list-item p {
+      color: var(--soft);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .menu-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--terra);
+      margin-top: 5px;
+    }
+
+    .menu-image {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .experience {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .experience-card {
+      padding: 32px 25px;
+      border: 1px solid var(--beige);
+      text-align: center;
+    }
+
+    .experience-card .symbol {
+      font-size: 30px;
+    }
+
+    .experience-card h3 {
+      font-size: 29px;
+      margin: 13px 0;
+    }
+
+    .experience-card p {
+      font-size: 12px;
+      color: var(--soft);
+    }
+
+    .banner {
+      padding: 95px 20px;
+      background:
+        linear-gradient(rgba(37,24,16,.72), rgba(37,24,16,.72)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85') center/cover;
+      color: white;
+      text-align: center;
+    }
+
+    .banner h2 {
+      font-size: clamp(42px, 6vw, 65px);
+      margin: 15px 0 25px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .visit {
+      background: var(--beige);
+    }
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .visit h2 {
+      font-size: 48px;
+      margin: 15px 0;
+    }
+
+    .visit p {
+      font-size: 13px;
+      color: var(--soft);
+      margin-bottom: 15px;
+    }
+
+    .visit-map {
+      width: 100%;
+      min-height: 300px;
+      border: 0;
+    }
+
+    footer {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 55px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 35px;
+    }
+
+    footer h3 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    footer p, footer a {
+      color: #d8c9ba;
+      font-size: 12px;
+    }
+
+    footer a {
+      display: block;
+      margin: 8px 0;
+    }
+
+    .copyright {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.15);
+      font-size: 10px;
+      text-align: center;
+      color: #cbb9a8;
+    }
+
+    .dock {
+      position: fixed;
+      right: 17px;
+      bottom: 18px;
+      z-index: 110;
+      display: flex;
+      gap: 9px;
+    }
+
+    .dock a {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--espresso);
+      color: white;
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+      font-size: 21px;
+      transition: .2s;
+    }
+
+    .dock a:hover {
+      transform: translateY(-4px);
+      background: var(--terra);
+    }
+
+    .dock svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(20,13,9,.72);
+      overflow-y: auto;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .mbox {
+      position: relative;
+      width: min(490px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--cream);
+      padding: 35px;
+      margin: auto;
+    }
+
+    .mbox h2 {
+      font-size: 39px;
+      margin: 12px 0;
+    }
+
+    .mbox > p {
+      color: var(--soft);
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .xbtn {
+      position: absolute;
+      top: 13px;
+      right: 17px;
+      border: 0;
+      background: none;
+      font-size: 30px;
+      color: var(--espresso);
+    }
+
+    .fld {
+      margin-bottom: 14px;
+    }
+
+    .fld label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .fld input,
+    .fld select,
+    .fld textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d5c8b8;
+      background: var(--white);
+      color: var(--espresso);
+      outline: none;
+      border-radius: 0;
+    }
+
+    .fld textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--espresso);
+      border: 0;
+      color: white;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .submit-btn:hover {
+      background: var(--terra);
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+      }
+
+      .burger {
+        display: block;
+      }
+
+      .hero {
+        min-height: 550px;
+      }
+
+      .story-grid,
+      .visit-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .story-image {
+        height: 330px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid img {
+        height: 190px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid > div:first-child {
+        grid-column: auto;
+      }
+
+      .dock {
+        right: 10px;
+        bottom: 10px;
+      }
+
+      .dock a {
+        width: 42px;
+        height: 42px;
+      }
+
+      .mbox {
+        padding: 28px 19px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <div class="topbar">
-    <div>
-      <div class="logo">Chai &amp; Co.</div>
-      <div class="tagline">CHAI. CONVERSATIONS. CONNECTIONS.</div>
+  <!-- NAVIGATION -->
+  <header class="topbar" id="home">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        Chai & Co.
+        <small>Chai. Conversations. Connections.</small>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#story">About</a>
+        <a href="#fullmenu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit Us</a>
+        <button class="btn" onclick="openModal('reserveModal')">
+          Reserve a Table
+        </button>
+      </nav>
+
+      <button class="burger" onclick="toggleDrawer()" aria-label="Open menu">
+        &#9776;
+      </button>
     </div>
-    <button class="burger" onclick="toggleDrawer()">&#9776;</button>
-  </div>
+  </header>
 
-  <div class="drawer" id="drawer">
-    <div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div class="logo">Chai &amp; Co.</div>
-        <button class="burger" onclick="toggleDrawer()">&times;</button>
-      </div>
-      <div class="drawer-links">
-        <a href="#story" onclick="toggleDrawer()">About Us</a>
-        <a href="#fullmenu" onclick="toggleDrawer()">Our Menu</a>
-        <a href="#gallery" onclick="toggleDrawer()">Life at Chai &amp; Co.</a>
-        <a href="javascript:void(0)" onclick="toggleDrawer();openModal('reserveModal')">Reserve a Table &#8599;</a>
-      </div>
+  <!-- MOBILE DRAWER -->
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <a href="#home" class="brand" onclick="toggleDrawer(false)">
+        Chai & Co.
+        <small>Chai. Conversations. Connections.</small>
+      </a>
+      <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close menu">
+        &times;
+      </button>
     </div>
-    <p style="font-size:13px;color:#5C4537;">Station Road, Sindhi Colony, Durg</p>
-  </div>
 
-  <div class="hero">
-    <div class="kicker-w">&mdash; YOUR LITTLE CORNER OF DURG</div>
-    <h1>Every Cup<br>Has a Story.</h1>
-    <p>Good Chai. Great Conversations. Beautiful Moments.</p>
-    <div class="btn-row">
-      <a href="#fullmenu" class="btn-light">Explore Our Menu &#8599;</a>
-      <button class="btn-clear" onclick="openModal('reserveModal')">Reserve a Table &#8599;</button>
-    </div>
-    <div class="google-row">&#9733; 4.2 on Google &nbsp;&middot;&nbsp; 11 reviews</div>
-  </div>
+    <nav class="drawer-links">
+      <a href="#home">Home</a>
+      <a href="#story">About Us</a>
+      <a href="#fullmenu">Our Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit Us</a>
+      <a href="#" onclick="openModal('reserveModal'); return false;">Reserve a Table</a>
+    </nav>
 
-  <div class="strip">
-    <span>&#128205; Your neighbourhood caf&eacute; in Durg</span>
-    <span>&#128337; Slow down. Sip a little.</span>
-  </div>
+    <p class="drawer-note">
+      Station Road, Sindhi Colony, Durg
+      <br>Chai. Conversations. Connections.
+    </p>
+  </aside>
 
-  <div class="sec" id="story">
-    <span class="kicker">WELCOME TO CHAI &amp; CO.</span>
-    <h2>Not just a caf&eacute;.<br>A feeling of belonging.</h2>
-    <p class="txt">Some moments need nothing more than a good cup of chai and someone to share it with. That&rsquo;s the spirit of Chai &amp; Co.</p>
-    <p class="txt">Tucked into Station Road in Durg, our caf&eacute; is a welcoming spot to take a breather, catch up with friends, and let the conversation flow.</p>
-    <a href="#pillars" class="ulink">A little more about us &#8599;</a>
-    <div class="card">
-      <img src="interior.jpg" alt="Chai &amp; Co. Interior">
-    </div>
-  </div>
-
-  <div class="beige" id="fullmenu">
-    <div class="sec">
-      <div class="menu-header">
-        <span class="kicker">SOMETHING FOR YOUR LITTLE PAUSE</span>
-        <h2>Our Menu</h2>
-        <p class="txt">Comfort in a cup. A little something to go with it.</p>
-        <div class="filter-bar">
-          <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
-          <button class="filter-btn" onclick="filterMenu('hot', this)">Hot Beverages</button>
-          <button class="filter-btn" onclick="filterMenu('shakes', this)">Shakes &amp; Frappes</button>
-          <button class="filter-btn" onclick="filterMenu('beverages', this)">Beverages</button>
-          <button class="filter-btn" onclick="filterMenu('fries', this)">Fries &amp; Nachos</button>
-          <button class="filter-btn" onclick="filterMenu('sandwiches', this)">Sandwiches &amp; Toasties</button>
-          <button class="filter-btn" onclick="filterMenu('burgers', this)">Burgers &amp; Wraps</button>
-          <button class="filter-btn" onclick="filterMenu('maggie', this)">Maggie &amp; Pastas</button>
-          <button class="filter-btn" onclick="filterMenu('chinese', this)">Chinese</button>
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="kicker">A little pause, a lot of warmth</span>
+          <h1>Good Chai.<br>Great Conversations.</h1>
+          <p>
+            Some moments deserve more than just a cup of chai.
+            Come over, slow down and make memories with us at Chai & Co.
+          </p>
+          <div class="hero-actions">
+            <a href="#fullmenu" class="btn">Explore Our Menu</a>
+            <button class="btn btn-outline" onclick="openModal('reserveModal')">
+              Reserve a Table
+            </button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="menu-list-item" data-cat="hot"><div><h3>Special Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;10</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Super Special Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;15</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Lemon Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;10</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Rose Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Paan Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Souf Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Green Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Chocolate Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;25</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Coffee</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
-      <div class="menu-list-item" data-cat="hot"><div><h3>Chocolate Coffee</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;25</span></div>
+    <!-- ABOUT -->
+    <section id="story">
+      <div class="container story-grid">
+        <img class="story-image"
+          src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
+          alt="Warm and welcoming cafe interior">
 
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Classic Cold Coffee</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Cold Coffee With Ice-Cream</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Cold Chocolate</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Mocha Frappe</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Oreo Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Kit-Kat Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Brownie Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;119</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Choco-Chips Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;119</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>5-Star Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;129</span></div>
-      <div class="menu-list-item" data-cat="shakes"><div><h3>Nutella Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;149</span></div>
-
-      <div class="menu-list-item" data-cat="beverages"><div><h3>Hot Chocolate</h3><p>Beverages</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="beverages"><div><h3>Mojito</h3><p>Flavours: Lemon, Raspberry, Peach, Watermelon, Greenapple, Mango, Blue-Curacao</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="beverages"><div><h3>Redbull Mojito</h3><p>Beverages</p></div><span class="menu-list-price">&#8377;179</span></div>
-      <div class="menu-list-item" data-cat="beverages"><div><h3>Iced Tea</h3><p>Flavours: Lemon, Raspberry, Peach, Watermelon, Greenapple, Mango, Blue-Curacao</p></div><span class="menu-list-price">&#8377;89</span></div>
-
-      <div class="menu-list-item" data-cat="fries"><div><h3>French Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;59</span></div>
-      <div class="menu-list-item" data-cat="fries"><div><h3>Peri-Peri Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;69</span></div>
-      <div class="menu-list-item" data-cat="fries"><div><h3>Loaded Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="fries"><div><h3>Potato Twister</h3><p>Fries</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="fries"><div><h3>Cheese Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="fries"><div><h3>Salsa Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="fries"><div><h3>Double Cheese Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="fries"><div><h3>Loaded Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;109</span></div>
-            <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bread Butter</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;39</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bread Jam</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;39</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bombay Masala Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;49</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Cheese Corn Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;69</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Chocolate Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Mexican Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Double Decker Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Pizza Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Cheese Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Veg Delight Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Paneer Tikka Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Spicy Paneer Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Cheese Burst Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Extravaganza Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;109</span></div>
-
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Aaloo Tikki Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;59</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Chilli Lava Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Veg Surprise Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>American Cheese Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>In n Out Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Paneer Tikka Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Mexican Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Mahaveer Ji Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;119</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Hash Brown Wrap</h3><p>Wrap</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Paneer Wrap</h3><p>Wrap</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="burgers"><div><h3>Crispy Paneer Wrap</h3><p>Wrap</p></div><span class="menu-list-price">&#8377;119</span></div>
-
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Classic Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;49</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Masala Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;59</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Chilli Garlic Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;69</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Vegetable Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;69</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Punjabi Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Cheese Corn Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Extra Cheese (Add-on)</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;15</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Alfredo Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Arabiata Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Cheese Corn Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Pink Sauce Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;119</span></div>
-      <div class="menu-list-item" data-cat="maggie"><div><h3>Chilli Paneer Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;119</span></div>
-
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Veg Noodles</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;79</span></div>
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Hakka Noodles</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Schezwan Noodles</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Fried Rice</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Schezwan Fried Rice</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;99</span></div>
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Manchurian</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;89</span></div>
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Paneer Chilli</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;109</span></div>
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Smoky Paneer Chilli</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;129</span></div>
-      <div class="menu-list-item" data-cat="chinese"><div><h3>Diet Paneer</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;79</span></div>
-
-      <div class="card">
-        <img src="chai.jpg" alt="Chai &amp; conversations">
-        <h3>Chai &amp; conversations</h3>
-        <p>A familiar cup. A moment to make your own.</p>
+        <div class="story-copy">
+          <span class="kicker">Our Story</span>
+          <h2>More Than Just A Cup Of Chai</h2>
+          <p>
+            At Chai & Co., we believe that the best conversations often
+            begin with a simple cup of chai. It's a place to meet friends,
+            take a break and enjoy the little moments.
+          </p>
+          <p>
+            From comforting beverages to delicious bites, we bring together
+            good food, warm hospitality and a relaxed cafe experience.
+          </p>
+          <a href="#fullmenu" class="btn">Discover Our Menu</a>
+        </div>
       </div>
-      <div class="card">
-        <img src="pizza.jpg" alt="Something to share">
-        <h3>Something to share</h3>
-        <p>A glimpse from our caf&eacute;. Ask us about today&rsquo;s bites.</p>
-      </div>
-      <div class="card">
-        <img src="kulhad.jpg" alt="Little moments of joy">
-        <h3>Little moments of joy</h3>
-        <p>Good company deserves a little something on the side.</p>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="sec" id="pillars">
-    <span class="kicker">THE SIMPLE THINGS, DONE WARMLY</span>
-    <h2>Make yourself at home.</h2>
-    <div class="pillar">
-      <div class="pillar-icon">&#9749;</div>
-      <h3>A comforting cup</h3>
-      <p>From a refreshing lemon tea to a hot coffee, there&rsquo;s a little pause waiting for you.</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-icon">&#128101;</div>
-      <h3>Room for connection</h3>
-      <p>Catch up, check in, or simply enjoy being together. Every conversation has a place here.</p>
-    </div>
-  </div>
+    <!-- MENU -->
+    <section class="menu-section" id="fullmenu">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Made With Love</span>
+          <h2>Something For Every Mood</h2>
+          <p>
+            Take your time, explore our menu and find your next favourite.
+          </p>
+        </div>
 
-  <div class="banner">
-    <div class="kicker-w">&mdash; MEET YOU AT CHAI &amp; CO.</div>
-    <h2>A familiar place.<br>A fresh conversation.</h2>
-    <a href="#gallery" class="btn-clear">Take a look around &#8599;</a>
-  </div>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterMenu('all',this)">All</button>
+          <button class="filter-btn" onclick="filterMenu('hot',this)">Hot Beverages</button>
+          <button class="filter-btn" onclick="filterMenu('shakes',this)">Shakes</button>
+          <button class="filter-btn" onclick="filterMenu('beverages',this)">Cold Beverages</button>
+          <button class="filter-btn" onclick="filterMenu('fries',this)">Fries</button>
+          <button class="filter-btn" onclick="filterMenu('sandwiches',this)">Sandwiches</button>
+          <button class="filter-btn" onclick="filterMenu('burgers',this)">Burgers</button>
+          <button class="filter-btn" onclick="filterMenu('maggie',this)">Maggie</button>
+          <button class="filter-btn" onclick="filterMenu('chinese',this)">Chinese</button>
+        </div>
 
-  <div class="sec" style="text-align:center;">
-    <span class="kicker">A LITTLE LOVE FROM OUR NEIGHBOURHOOD</span>
-    <h2>Good company.<br>Happy cups.</h2>
-    <div style="color:#B56A45;font-size:22px;letter-spacing:4px;margin:10px 0;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-    <p class="txt">4.2 &#9733; &middot; 11 Google Reviews &middot; &#8377;1&ndash;200 per person</p>
-  </div>
+        <div class="menu-grid" id="menuItems">
 
-  <div class="sec" id="gallery">
-    <span class="kicker">LITTLE GLIMPSES, LOVELY MOMENTS</span>
-    <h2>Life at Chai &amp; Co.</h2>
-    <a href="javascript:void(0)" onclick="openInstagram()" class="ulink">Follow along &#8599;</a>
-    <div class="grid2">
-      <img src="chai.jpg" alt="Chai cups">
-      <img src="pizza.jpg" alt="Cafe pizza">
-      <img src="interior.jpg" alt="Cafe counter">
-      <img src="kulhad.jpg" alt="Kulhad pizza">
-    </div>
-  </div>
+          <article class="menu-list-item" data-cat="hot">
+            <div><h3>Masala Chai</h3><p>Classic chai with aromatic Indian spices.</p><div class="menu-label">Hot Beverage</div></div>
+            <img class="menu-image" src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=300" alt="Masala chai">
+          </article>
 
-  <div class="cta">
-    <span class="kicker">MAKE TIME FOR A LITTLE TOGETHERNESS</span>
-    <h2>A Table for Your<br>Stories.</h2>
-    <p class="txt">Bring your people. Stay for a while. We&rsquo;ll take care of the warm welcome.</p>
-    <button class="btn-dark" onclick="openModal('reserveModal')">Reserve a Table &#8599;</button>
-  </div>
+          <article class="menu-list-item" data-cat="hot">
+            <div><h3>Adrak Chai</h3><p>A comforting cup with fresh ginger.</p><div class="menu-label">Hot Beverage</div></div>
+            <img class="menu-image" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300" alt="Ginger tea">
+          </article>
 
-  <footer>
-    <div class="fwrap">
-      
+          <article class="menu-list-item" data-cat="hot">
+            <div><h3>Elaichi Chai</h3><p>Traditional tea with cardamom flavour.</p><div class="menu-label">Hot Beverage</div></div>
+            <img class="menu-image" src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=300" alt="Cardamom tea">
+          </article>
+
+          <article class="menu-list-item" data-cat="hot">
+            <div><h3>Hot Coffee</h3><p>A smooth and refreshing coffee.</p><div class="menu-label">Hot Beverage</div></div>
+            <img class="menu-image" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=300" alt="Hot coffee">
+          </article>
+
+          <article class="menu-list-item" data-cat="shakes">
+            <div><h3>Chocolate Shake</h3><p>A creamy chocolate favourite.</p><div class="menu-label">Shake</div></div>
+            <img class="menu-image" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=300" alt="Chocolate shake">
+          </article>
+
+          <article class="menu-list-item" data-cat="shakes">
+            <div><h3>Oreo Shake</h3><p>A rich and creamy cookie shake.</p><div class="menu-label">Shake</div></div>
+            <img class="menu-image" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=300" alt="Milkshake">
+          </article>
+
+          <article class="menu-list-item" data-cat="beverages">
+            <div><h3>Cold Coffee</h3><p>Chilled coffee for a refreshing break.</p><div class="menu-label">Cold Beverage</div></div>
+            <img class="menu-image" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300" alt="Cold coffee">
+          </article>
+
+          <article class="menu-list-item" data-cat="beverages">
+            <div><h3>Lemon Iced Tea</h3><p>A light and refreshing chilled drink.</p><div class="menu-label">Cold Beverage</div></div>
+            <img class="menu-image" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300" alt="Iced tea">
+          </article>
+
+          <article class="menu-list-item" data-cat="fries">
+            <div><h3>Classic French Fries</h3><p>Crispy golden fries with seasoning.</p><
