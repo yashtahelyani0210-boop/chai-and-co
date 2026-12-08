@@ -35,7 +35,7 @@ function sendBooking(e) {
     + "Guests: " + guests + "\n"
     + "Date: " + date + "\n"
     + "Time: " + time;
-  var base = ["https:/", "https://whatsapp.com", "send?phone=917974417500&text="].join("/");
-  window.open(base + encodeURIComponent(text), "_blank");
+  var waUrl = "https://wa.me" + encodeURIComponent(text);
+  window.open(waUrl, "_blank");
   closeModal("reserveModal");
 }
