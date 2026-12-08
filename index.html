@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chai & Co. | Chai. Conversations. Connections.</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F3ED',
+            sand: '#EFE7DC',
+            taupe: '#DDD1C1',
+            espresso: '#3B281E',
+            espressoDark: '#2E1E16',
+            terracotta: '#9E5B36',
+            muted: '#6E5D53',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #F7F3ED; color: #3B281E; font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .modal-backdrop { background: rgba(46, 30, 22, 0.72); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="antialiased selection:bg-espresso selection:text-cream">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#" class="block">
+        <span class="font-serif text-3xl sm:text-4xl tracking-tight text-espresso block leading-none">Chai &amp; Co.</span>
+        <span class="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-muted block mt-1.5 font-medium">Chai. Conversations. Connections.</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm text-espresso/85">
+        <a href="#about" class="hover:text-terracotta transition">Our Story</a>
+        <a href="#taste" class="hover:text-terracotta transition">Menu Highlights</a>
+        <a href="#gallery" class="hover:text-terracotta transition">Gallery</a>
+        <button onclick="openModal('menu-modal')" class="hover:text-terracotta transition">Full Menu</button>
+        <button onclick="openModal('reserve-modal')" class="bg-espresso text-cream px-5 py-2.5 text-xs uppercase tracking-widest hover:bg-espressoDark transition">
+          Reserve a Table ↗
+        </button>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button onclick="toggleMobileMenu()" aria-label="Open Menu" class="md:hidden p-2 text-espresso">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-espresso/10 px-6 py-5 space-y-4">
+      <a href="#about" onclick="toggleMobileMenu()" class="block text-base text-espresso">Our Story</a>
+      <a href="#taste" onclick="toggleMobileMenu()" class="block text-base text-espresso">A Little Taste</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block text-base text-espresso">Life at Chai &amp; Co.</a>
+      <button onclick="toggleMobileMenu(); openModal('menu-modal')" class="block text-base text-espresso text-left w-full">View Full Menu ↗</button>
+      <button onclick="toggleMobileMenu(); openModal('reserve-modal')" class="w-full bg-espresso text-cream py-3 text-sm font-medium">Reserve a Table ↗</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[82vh] flex flex-col justify-between bg-espressoDark text-cream overflow-hidden">
+    <!-- Background Photo (Replace src with your own photo file name like hero.jpg if desired) -->
+    <img src="https://unsplash.com"
+         alt="Chai cups at Chai & Co."
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-55" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/75"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto w-full px-6 pt-16 pb-10 my-auto">
+      <div class="flex items-center gap-3 mb-5">
+        <span class="w-8 h-[1px] bg-cream/70"></span>
+        <span class="text-[11px] tracking-[0.24em] uppercase text-cream/90 font-medium">Your Little Corner of Durg</span>
+      </div>
+
+      <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl font-normal leading-[0.98] tracking-tight text-white mb-6">
+        Every Cup<br />Has a Story.
+      </h1>
+
+      <p class="text-base sm:text-lg text-cream/90 max-w-md leading-relaxed mb-9 font-normal">
+        Good Chai. Great Conversations.<br />Beautiful Moments.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-lg">
+        <button onclick="openModal('menu-modal')" class="bg-cream text-espresso px-6 py-4 text-sm font-medium flex items-center justify-center gap-2 hover:bg-white transition">
+          Explore Our Menu <span>↗</span>
+        </button>
+        <button onclick="openModal('reserve-modal')" class="border border-cream/75 bg-black/25 backdrop-blur-sm text-white px-6 py-4 text-sm font-medium flex items-center justify-center gap-2 hover:bg-white/15 transition">
+          Reserve a Table <span>↗</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Rating Strip inside Hero -->
+    <div class="relative z-10 max-w-5xl mx-auto w-full px-6 pb-8">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-cream/90">
+        <span class="text-amber-300 text-base">★</span>
+        <span>4.2 on Google</span>
+        <span class="opacity-50">•</span>
+        <span>11 reviews</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sub-hero Info Strip -->
+  <div class="bg-cream border-b border-espresso/10 py-3.5 px-5">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-muted">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>
+        </svg>
+        <span>Your neighbourhood café in Durg</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/>
+        </svg>
+        <span>Slow down. Sip a little.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About / Story Section -->
+  <section id="about" class="py-16 sm:py-24 px-6 bg-cream">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-[11px] tracking-[0.24em] uppercase text-terracotta font-medium mb-4">Welcome to Chai &amp; Co.</p>
+        <h2 class="font-serif text-5xl sm:text-6xl leading-[1.04] text-espresso mb-6">
+          Not just a café.<br />A feeling of<br />belonging.
+        </h2>
+        <p class="text-muted text-base leading-relaxed mb-5">
+          Some moments need nothing more than a good cup of chai and someone to share it with. That’s the spirit of Chai &amp; Co.
+        </p>
+        <p class="text-muted text-base leading-relaxed mb-8">
+          Tucked into Station Road in Durg, our café is a welcoming spot to take a breather, catch up with friends, and let the conversation flow.
+        </p>
+        <a href="#visit-footer" class="inline-flex items-center gap-3 text-sm font-medium text-espresso border-b border-espresso pb-1.5 hover:text-terracotta hover:border-terracotta transition">
+          A little more about us <span>↗</span>
+        </a>
+      </div>
+
+      <div>
+        <div class="aspect-[4/3] overflow-hidden bg-sand shadow-sm">
+          <!-- Replace with your interior photo (e.g., interior.jpg) -->
+          <img src="https://unsplash.com"
+               alt="Chai & Co. Cafe Interior"
+               class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A Little Taste Section -->
+  <section id="taste" class="py-16 sm:py-24 px-6 bg-sand">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="text-[11px] tracking-[0.24em] uppercase text-terracotta font-medium mb-3">Sip. Savour. Repeat.</p>
+          <h2 class="font-serif text-5xl sm:text-6xl leading-[1.04] text-espresso">
+            A little taste<br />of Chai &amp; Co.
+          </h2>
+        </div>
+        <button onclick="openModal('menu-modal')" class="inline-flex items-center gap-3 text-sm font-medium text-espresso border-b border-espresso pb-1.5 hover:text-terracotta hover:border-terracotta transition">
+          View our menu <span>↗</span>
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Card 1 -->
+        <article>
+          <div class="aspect-[4/3] overflow-hidden bg-cream mb-5">
+            <img src="https://unsplash.com"
+                 alt="Chai & conversations"
+                 class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+          </div>
+          <h3 class="font-serif text-3xl text-espresso mb-2">Chai &amp; conversations</h3>
