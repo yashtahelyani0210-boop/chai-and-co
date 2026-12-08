@@ -9,7 +9,6 @@
 </head>
 <body>
 
-  <!-- Sticky Navbar -->
   <div class="topbar">
     <div>
       <div class="logo">Chai &amp; Co.</div>
@@ -18,7 +17,6 @@
     <button class="burger" onclick="toggleDrawer()">&#9776;</button>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
   <div class="drawer" id="drawer">
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -26,7 +24,7 @@
         <button class="burger" onclick="toggleDrawer()">&times;</button>
       </div>
       <div class="drawer-links">
-        <a href="#story" onclick="toggleDrawer()">Our Story</a>
+        <a href="#story" onclick="toggleDrawer()">About Us</a>
         <a href="#fullmenu" onclick="toggleDrawer()">Our Menu</a>
         <a href="#gallery" onclick="toggleDrawer()">Life at Chai &amp; Co.</a>
         <a href="javascript:void(0)" onclick="toggleDrawer();openModal('reserveModal')">Reserve a Table &#8599;</a>
@@ -35,7 +33,6 @@
     <p style="font-size:13px;color:#5C4537;">Station Road, Sindhi Colony, Durg</p>
   </div>
 
-  <!-- Hero Section -->
   <div class="hero">
     <div class="kicker-w">&mdash; YOUR LITTLE CORNER OF DURG</div>
     <h1>Every Cup<br>Has a Story.</h1>
@@ -47,25 +44,22 @@
     <div class="google-row">&#9733; 4.2 on Google &nbsp;&middot;&nbsp; 11 reviews</div>
   </div>
 
-  <!-- Info Strip -->
   <div class="strip">
     <span>&#128205; Your neighbourhood caf&eacute; in Durg</span>
     <span>&#128337; Slow down. Sip a little.</span>
   </div>
 
-  <!-- Welcome & Story -->
   <div class="sec" id="story">
     <span class="kicker">WELCOME TO CHAI &amp; CO.</span>
     <h2>Not just a caf&eacute;.<br>A feeling of belonging.</h2>
     <p class="txt">Some moments need nothing more than a good cup of chai and someone to share it with. That&rsquo;s the spirit of Chai &amp; Co.</p>
     <p class="txt">Tucked into Station Road in Durg, our caf&eacute; is a welcoming spot to take a breather, catch up with friends, and let the conversation flow.</p>
-    <a href="#fullmenu" class="ulink">A little more about us &#8599;</a>
+    <a href="#pillars" class="ulink">A little more about us &#8599;</a>
     <div class="card">
       <img src="interior.jpg" alt="Chai &amp; Co. Interior">
     </div>
   </div>
 
-  <!-- Complete Extracted Menu Section -->
   <div class="beige" id="fullmenu">
     <div class="sec">
       <div class="menu-header">
@@ -85,7 +79,6 @@
         </div>
       </div>
 
-      <!-- Hot Beverages -->
       <div class="menu-list-item" data-cat="hot"><div><h3>Special Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;10</span></div>
       <div class="menu-list-item" data-cat="hot"><div><h3>Super Special Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;15</span></div>
       <div class="menu-list-item" data-cat="hot"><div><h3>Lemon Chai</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;10</span></div>
@@ -97,7 +90,6 @@
       <div class="menu-list-item" data-cat="hot"><div><h3>Coffee</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;20</span></div>
       <div class="menu-list-item" data-cat="hot"><div><h3>Chocolate Coffee</h3><p>Hot Beverages</p></div><span class="menu-list-price">&#8377;25</span></div>
 
-      <!-- Shakes & Frappes -->
       <div class="menu-list-item" data-cat="shakes"><div><h3>Classic Cold Coffee</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;89</span></div>
       <div class="menu-list-item" data-cat="shakes"><div><h3>Cold Coffee With Ice-Cream</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;99</span></div>
       <div class="menu-list-item" data-cat="shakes"><div><h3>Cold Chocolate</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;99</span></div>
@@ -109,13 +101,11 @@
       <div class="menu-list-item" data-cat="shakes"><div><h3>5-Star Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;129</span></div>
       <div class="menu-list-item" data-cat="shakes"><div><h3>Nutella Shake</h3><p>Shakes &amp; Frappes</p></div><span class="menu-list-price">&#8377;149</span></div>
 
-      <!-- Beverages -->
       <div class="menu-list-item" data-cat="beverages"><div><h3>Hot Chocolate</h3><p>Beverages</p></div><span class="menu-list-price">&#8377;79</span></div>
       <div class="menu-list-item" data-cat="beverages"><div><h3>Mojito</h3><p>Flavours: Lemon, Raspberry, Peach, Watermelon, Greenapple, Mango, Blue-Curacao</p></div><span class="menu-list-price">&#8377;89</span></div>
       <div class="menu-list-item" data-cat="beverages"><div><h3>Redbull Mojito</h3><p>Beverages</p></div><span class="menu-list-price">&#8377;179</span></div>
       <div class="menu-list-item" data-cat="beverages"><div><h3>Iced Tea</h3><p>Flavours: Lemon, Raspberry, Peach, Watermelon, Greenapple, Mango, Blue-Curacao</p></div><span class="menu-list-price">&#8377;89</span></div>
 
-      <!-- Fries & Nachos -->
       <div class="menu-list-item" data-cat="fries"><div><h3>French Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;59</span></div>
       <div class="menu-list-item" data-cat="fries"><div><h3>Peri-Peri Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;69</span></div>
       <div class="menu-list-item" data-cat="fries"><div><h3>Loaded Fries</h3><p>Fries</p></div><span class="menu-list-price">&#8377;89</span></div>
@@ -124,9 +114,121 @@
       <div class="menu-list-item" data-cat="fries"><div><h3>Salsa Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;89</span></div>
       <div class="menu-list-item" data-cat="fries"><div><h3>Double Cheese Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;99</span></div>
       <div class="menu-list-item" data-cat="fries"><div><h3>Loaded Nachos</h3><p>Nachos</p></div><span class="menu-list-price">&#8377;109</span></div>
-
-      <!-- Grilled Sandwich & Toasties -->
-      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bread Butter</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;39</span></div>
+            <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bread Butter</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;39</span></div>
       <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bread Jam</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;39</span></div>
       <div class="menu-list-item" data-cat="sandwiches"><div><h3>Bombay Masala Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;49</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Cheese Corn Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;69</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Chocolate Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Mexican Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Double Decker Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Pizza Sandwich</h3><p>Grilled Sandwich</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Cheese Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Veg Delight Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Paneer Tikka Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Spicy Paneer Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Cheese Burst Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="sandwiches"><div><h3>Extravaganza Garlic Bread</h3><p>Toasties</p></div><span class="menu-list-price">&#8377;109</span></div>
+
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Aaloo Tikki Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;59</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Chilli Lava Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Veg Surprise Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>American Cheese Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>In n Out Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Paneer Tikka Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Mexican Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Mahaveer Ji Burger</h3><p>Burger</p></div><span class="menu-list-price">&#8377;119</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Hash Brown Wrap</h3><p>Wrap</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Paneer Wrap</h3><p>Wrap</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="burgers"><div><h3>Crispy Paneer Wrap</h3><p>Wrap</p></div><span class="menu-list-price">&#8377;119</span></div>
+
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Classic Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;49</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Masala Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;59</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Chilli Garlic Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;69</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Vegetable Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;69</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Punjabi Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Cheese Corn Maggie</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Extra Cheese (Add-on)</h3><p>Maggie</p></div><span class="menu-list-price">&#8377;15</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Alfredo Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Arabiata Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Cheese Corn Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Pink Sauce Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;119</span></div>
+      <div class="menu-list-item" data-cat="maggie"><div><h3>Chilli Paneer Pasta</h3><p>Pastas</p></div><span class="menu-list-price">&#8377;119</span></div>
+
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Veg Noodles</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;79</span></div>
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Hakka Noodles</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Schezwan Noodles</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Fried Rice</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Schezwan Fried Rice</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;99</span></div>
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Manchurian</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;89</span></div>
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Paneer Chilli</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;109</span></div>
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Smoky Paneer Chilli</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;129</span></div>
+      <div class="menu-list-item" data-cat="chinese"><div><h3>Diet Paneer</h3><p>Chinese</p></div><span class="menu-list-price">&#8377;79</span></div>
+
+      <div class="card">
+        <img src="chai.jpg" alt="Chai &amp; conversations">
+        <h3>Chai &amp; conversations</h3>
+        <p>A familiar cup. A moment to make your own.</p>
+      </div>
+      <div class="card">
+        <img src="pizza.jpg" alt="Something to share">
+        <h3>Something to share</h3>
+        <p>A glimpse from our caf&eacute;. Ask us about today&rsquo;s bites.</p>
+      </div>
+      <div class="card">
+        <img src="kulhad.jpg" alt="Little moments of joy">
+        <h3>Little moments of joy</h3>
+        <p>Good company deserves a little something on the side.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="pillars">
+    <span class="kicker">THE SIMPLE THINGS, DONE WARMLY</span>
+    <h2>Make yourself at home.</h2>
+    <div class="pillar">
+      <div class="pillar-icon">&#9749;</div>
+      <h3>A comforting cup</h3>
+      <p>From a refreshing lemon tea to a hot coffee, there&rsquo;s a little pause waiting for you.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">&#128101;</div>
+      <h3>Room for connection</h3>
+      <p>Catch up, check in, or simply enjoy being together. Every conversation has a place here.</p>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="kicker-w">&mdash; MEET YOU AT CHAI &amp; CO.</div>
+    <h2>A familiar place.<br>A fresh conversation.</h2>
+    <a href="#gallery" class="btn-clear">Take a look around &#8599;</a>
+  </div>
+
+  <div class="sec" style="text-align:center;">
+    <span class="kicker">A LITTLE LOVE FROM OUR NEIGHBOURHOOD</span>
+    <h2>Good company.<br>Happy cups.</h2>
+    <div style="color:#B56A45;font-size:22px;letter-spacing:4px;margin:10px 0;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+    <p class="txt">4.2 &#9733; &middot; 11 Google Reviews &middot; &#8377;1&ndash;200 per person</p>
+  </div>
+
+  <div class="sec" id="gallery">
+    <span class="kicker">LITTLE GLIMPSES, LOVELY MOMENTS</span>
+    <h2>Life at Chai &amp; Co.</h2>
+    <a href="javascript:void(0)" onclick="openInstagram()" class="ulink">Follow along &#8599;</a>
+    <div class="grid2">
+      <img src="chai.jpg" alt="Chai cups">
+      <img src="pizza.jpg" alt="Cafe pizza">
+      <img src="interior.jpg" alt="Cafe counter">
+      <img src="kulhad.jpg" alt="Kulhad pizza">
+    </div>
+  </div>
+
+  <div class="cta">
+    <span class="kicker">MAKE TIME FOR A LITTLE TOGETHERNESS</span>
+    <h2>A Table for Your<br>Stories.</h2>
+    <p class="txt">Bring your people. Stay for a while. We&rsquo;ll take care of the warm welcome.</p>
+    <button class="btn-dark" onclick="openModal('reserveModal')">Reserve a Table &#8599;</button>
+  </div>
+
+  <footer>
+    <div class="fwrap">
       
