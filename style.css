@@ -842,3 +842,113 @@ textarea:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
+/* =================================
+   CHAI & CO. FUNCTIONALITY FIXES
+================================= */
+
+/* Drawer improvements */
+.drawer {
+  overflow-y: auto;
+  transition: opacity 0.25s ease;
+}
+
+.drawer.open {
+  display: flex;
+}
+
+body.drawer-open,
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Floating contact icons */
+.dock {
+  position: fixed;
+  right: 16px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dock a {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.20);
+}
+
+.dock a:hover {
+  transform: translateY(-4px);
+}
+
+.dock a:active {
+  transform: scale(0.94);
+}
+
+/* Reservation form */
+.mbox h2 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.mbox .txt {
+  font-size: 14px;
+}
+
+.fld input,
+.fld select,
+.fld textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(61,43,31,0.25);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--espresso);
+  font: inherit;
+  font-size: 14px;
+}
+
+.fld textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.fld input:focus,
+.fld select:focus,
+.fld textarea:focus {
+  outline: 2px solid var(--terra);
+  outline-offset: 1px;
+}
+
+.mbox .btn-dark {
+  width: 100%;
+}
+
+@media(max-width:480px) {
+  .dock {
+    right: 12px;
+    gap: 8px;
+  }
+
+  .dock a {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+  }
+
+  .drawer-links {
+    gap: 18px;
+  }
+
+  .drawer-links a {
+    font-size: 29px;
+  }
+}
