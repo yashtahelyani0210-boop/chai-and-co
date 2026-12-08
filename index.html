@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chai &amp; Co. | Chai. Conversations. Connections.</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div>
+      <div class="logo">Chai &amp; Co.</div>
+      <div class="tagline">CHAI. CONVERSATIONS. CONNECTIONS.</div>
+    </div>
+    <button class="burger" onclick="toggleDrawer()">&#9776;</button>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="logo">Chai &amp; Co.</div>
+        <button class="burger" onclick="toggleDrawer()">&times;</button>
+      </div>
+      <div class="drawer-links">
+        <a href="#story" onclick="toggleDrawer()">Our Story</a>
+        <a href="#fullmenu" onclick="toggleDrawer()">Our Menu</a>
+        <a href="#gallery" onclick="toggleDrawer()">Life at Chai &amp; Co.</a>
+        <a href="javascript:void(0)" onclick="toggleDrawer();openModal('reserveModal')">Reserve a Table &#8599;</a>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#5C4537;">Station Road, Sindhi Colony, Durg</p>
+  </div>
+
+  <div class="hero">
+    <div class="kicker-w">&mdash; YOUR LITTLE CORNER OF DURG</div>
+    <h1>Every Cup<br>Has a Story.</h1>
+    <p>Good Chai. Great Conversations. Beautiful Moments.</p>
+    <div class="btn-row">
+      <a href="#fullmenu" class="btn-light">Explore Our Menu &#8599;</a>
+      <button class="btn-clear" onclick="openModal('reserveModal')">Reserve a Table &#8599;</button>
+    </div>
+    <div class="google-row">&#9733; 4.2 on Google &nbsp;&middot;&nbsp; 11 reviews</div>
+  </div>
+
+  <div class="strip">
+    <span>&#128205; Your neighbourhood caf&eacute; in Durg</span>
+    <span>&#128337; Slow down. Sip a little.</span>
+  </div>
+
+  <div class="sec" id="story">
+    <span class="kicker">WELCOME TO CHAI &amp; CO.</span>
+    <h2>Not just a caf&eacute;.<br>A feeling of belonging.</h2>
+    <p class="txt">Some moments need nothing more than a good cup of chai and someone to share it with. That&rsquo;s the spirit of Chai &amp; Co.</p>
+    <p class="txt">Tucked into Station Road in Durg, our caf&eacute; is a welcoming spot to take a breather, catch up with friends, and let the conversation flow.</p>
+    <a href="#fullmenu" class="ulink">A little more about us &#8599;</a>
+    <div class="card">
+      <img src="interior.jpg" alt="Chai &amp; Co. Interior">
+    </div>
+  </div>
+
+  <div class="beige" id="fullmenu">
+    <div class="sec">
+      <div class="menu-header">
+        <span class="kicker">SOMETHING FOR YOUR LITTLE PAUSE</span>
+        <h2>Our Menu</h2>
+        <p class="txt">Comfort in a cup. A little something to go with it.</p>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+          <button class="filter-btn" onclick="filterMenu('tea', this)">Tea &amp; Chai</button>
+          <button class="filter-btn" onclick="filterMenu('coffee', this)">Coffee</button>
+          <button class="filter-btn" onclick="filterMenu('bites', this)">Quick Bites</button>
+        </div>
+      </div>
+
+      <div class="menu-list-item" data-cat="tea">
+        <div>
+          <h3>Lemon Tea</h3>
+          <p>A bright, refreshing cup of lemon tea.</p>
+        </div>
+        <span class="menu-list-price">&#8377;20</span>
+      </div>
+
+      <div class="menu-list-item" data-cat="tea">
+        <div>
+          <h3>Special Adrak-Elaichi Chai</h3>
+          <p>Freshly brewed with milk, chaipatti, ginger &amp; cardamom.</p>
+        </div>
+        <span class="menu-list-price">&#8377;20</span>
+      </div>
+
+      <div class="menu-list-item" data-cat="coffee">
+        <div>
+          <h3>Hot Coffee</h3>
+          <p>A comforting coffee break served hot.</p>
+        </div>
+        <span class="menu-list-price">&#8377;30</span>
+      </div>
+
+      <div class="menu-list-item" data-cat="bites">
+        <div>
+          <h3>Kulhad Cheese Pizza</h3>
+          <p>Baked in a clay kulhad with melted cheese &amp; herbs.</p>
+        </div>
+        <span class="menu-list-price">&#8377;99</span>
+      </div>
+
+      <div class="menu-list-item" data-cat="bites">
+        <div>
+          <h3>Veggie Delight Pizza</h3>
+          <p>Crispy base loaded with fresh peppers, corn &amp; olives.</p>
+        </div>
+        <span class="menu-list-price">&#8377;149</span>
+      </div>
+
+      <div class="card">
+        <img src="chai.jpg" alt="Chai &amp; conversations">
+        <h3>Chai &amp; conversations</h3>
+        <p>A familiar cup. A moment to make your own.</p>
+      </div>
+      <div class="card">
+        <img src="pizza.jpg" alt="Something to share">
+        <h3>Something to share</h3>
+        <p>A glimpse from our caf&eacute;. Ask us about today&rsquo;s bites.</p>
+      </div>
+      <div class="card">
+        <img src="kulhad.jpg" alt="Little moments of joy">
+        <h3>Little moments of joy</h3>
+        <p>Good company deserves a little something on the side.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="pillars">
+    <span class="kicker">THE SIMPLE THINGS, DONE WARMLY</span>
+    <h2>Make yourself at home.</h2>
+    <div class="pillar">
+      <div class="pillar-icon">&#9749;</div>
+      <h3>A comforting cup</h3>
+      <p>From a refreshing lemon tea to a hot coffee, there&rsquo;s a little pause waiting for you.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">&#128101;</div>
+      <h3>Room for connection</h3>
+      <p>Catch up, check in, or simply enjoy being together. Every conversation has a place here.</p>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div class="kicker-w">&mdash; MEET YOU AT CHAI &amp; CO.</div>
+    <h2>A familiar place.<br>A fresh conversation.</h2>
+    <a href="#gallery" class="btn-clear">Take a look around &#8599;</a>
+  </div>
+
+  <div class="sec" style="text-align:center;">
+    <span class="kicker">A LITTLE LOVE FROM OUR NEIGHBOURHOOD</span>
+    <h2>Good company.<br>Happy cups.</h2>
+    <div style="color:#B56A45;font-size:22px;letter-spacing:4px;margin:10px 0;">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+    <p class="txt">4.2 &#9733; &middot; 11 Google Reviews &middot; &#8377;1&ndash;200 per person</p>
+  </div>
+
+  <div class="sec" id="gallery">
+    <span class="kicker">LITTLE GLIMPSES, LOVELY MOMENTS</span>
+    <h2>Life at Chai &amp; Co.</h2>
+    <a href="https://instagram.com" target="_blank" class="ulink">Follow along &#8599;</a>
+    <div class="grid2">
+      <img src="chai.jpg" alt="Chai cups">
+      <img src="pizza.jpg" alt="Cafe pizza">
+      <img src="interior.jpg" alt="Cafe counter">
+      <img src="kulhad.jpg" alt="Kulhad pizza">
+    </div>
+  </div>
+
+  <div class="cta">
+    <span class="kicker">A SEAT. A SIP. A LITTLE TIME.</span>
+    <h2>Your next good<br>conversation<br>starts here.</h2>
+    <p class="txt">Bring your people. We&rsquo;ll look forward to seeing you.</p>
+    <button class="btn-dark" onclick="openModal('reserveModal')">Reserve a Table &#8599;</button>
+  </div>
+
+  <footer>
+    <div class="fwrap">
+      <h3>Chai &amp; Co.</h3>
+      <p>Good chai. Great conversations.<br>A little pause in the heart of Durg.</p>
+      <div class="fcols">
+        <div>
+          <h3>Come on over</h3>
+          <p>Station Road, Beside Sachdev Furniture, Sindhi Colony, Durg, Chhattisgarh 491001, India.</p>
+          <p>Open Daily: 9:00 AM &ndash; 12:30 AM</p>
+          <a href="tel:+917974417500">+91 79744 17500</a>
+        </div>
+        <div>
+          <h3>Stay a little longer</h3>
+          <a href="#fullmenu">Our Menu</a>
+          <a href="javascript:void(0)" onclick="openModal('reserveModal')">Reserve a Table</a>
+          <a href="https://instagram.com" target="_blank">Instagram &#8599;</a>
+        </div>
+      </div>
+      <div class="fcopy">
+        <p>&copy; 2026 Chai &amp; Co. All rights reserved.</p>
+        <p>Made for moments worth sharing.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a href="https://wa.me" target="_blank" class="wa" title="WhatsApp">&#128172;</a>
+    <a href="tel:+917974417500" class="ph" title="Call">&#128222;</a>
+    <a href="https://instagram.com" target="_blank" class="ig" title="Instagram">&#128247;</a>
+  </div>
+
+  <div class="modal" id="reserveModal">
+    <div class="mbox">
+      <button class="xbtn" onclick="closeModal('reserveModal')">&times;</button>
+      <span class="kicker">BOOK YOUR SPOT</span>
+      <h2 style="font-size:34px;margin-bottom:16px;">Reserve a Table</h2>
+      <form onsubmit="sendBooking(event)">
+        <div class="fld">
+          <label>Your Name</label>
+          <input type="text" id="bName" placeholder="Enter your name" required>
+        </div>
+        <div class="fld">
+          <label>Guests</label>
+          <select id="bGuests">
+            <option value="2 Guests">2 Guests</option>
+            <option value="3-4 Guests">3-4 Guests</option>
+            <option value="5-6 Guests">5-6 Guests</option>
+            <option value="Group (7+)">Group (7+)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Date</label>
+          <input type="date" id="bDate" required>
+        </div>
+        <div class="fld">
+          <label>Time (9 AM - 12:30 AM)</label>
+          <input type="time" id="bTime" required>
+        </div>
+        <button type="submit" class="btn-dark" style="width:100%;text-align:center;">Confirm via WhatsApp &#8599;</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
